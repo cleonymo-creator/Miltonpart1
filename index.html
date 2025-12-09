@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise Lost: Book IX Analysis</title>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .serif { font-family: 'Merriweather', serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom scrollbar for the passage text */
+        .passage-scroll::-webkit-scrollbar { width: 6px; }
+        .passage-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .passage-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .passage-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // ==========================================
+        // CONFIGURATION & CONSTANTS
+        // ==========================================
+        const CONFIG = {
+            TEACHER_PASSWORD: "teacher_milton", // Simple password
+            LOCAL_STORAGE_KEY: "pl_homework_v1",
+            PASS_THRESHOLD: 50, // Percent
+            MAX_SUPPLEMENTARY_ATTEMPTS: 2
+        };
+
+        const PASSAGE_TEXT = `The Sun was sunk, and after him the Starr
+Of Hesperus, whose Office is to bring
+Twilight upon the Earth, short Arbiter
+Twixt Day and Night, and now from end to end [ 50 ]
+Nights Hemisphere had veild the Horizon round:
+When Satan who late fled before the threats
+Of Gabriel out of Eden, now improv'd
+In meditated fraud and malice, bent
+On mans destruction, maugre what might hap [ 55 ]
+Of heavier on himself, fearless return'd.
+By Night he fled, and at Midnight return'd.
+From compassing the Earth, cautious of day,
+Since Uriel Regent of the Sun descri'd
+His entrance, and forewarnd the Cherubim [ 60 ]
+That kept thir watch; thence full of anguish driv'n,
+The space of seven continu'd Nights he rode
+With darkness, thrice the Equinoctial Line
+He circl'd, four times cross'd the Carr of Night
+From Pole to Pole, traversing each Colure; [ 65 ]
+On the eighth return'd, and on the Coast averse
+From entrance or Cherubic Watch, by stealth
+Found unsuspected way. There was a place,
+Now not, though Sin, not Time, first wraught the change,
+Where Tigris at the foot of Paradise [ 70 ]
+Into a Gulf shot under ground, till part
+Rose up a Fountain by the Tree of Life;
+In with the River sunk, and with it rose
+Satan involv'd in rising Mist, then sought
+Where to lie hid; Sea he had searcht and Land [ 75 ]
+From Eden over Pontus, and the Poole
+Mæotis, up beyond the River Ob;
+Downward as farr Antartic; and in length
+West from Orontes to the Ocean barr'd
+At Darien, thence to the Land where flowes [ 80 ]
+Ganges and Indus: thus the Orb he roam'd
+With narrow search; and with inspection deep
+Consider'd every Creature, which of all
+Most opportune might serve his Wiles, and found
+The Serpent suttlest Beast of all the Field. [ 85 ]`;
+
+        // ==========================================
+        // DATA: QUESTIONS
+        // ==========================================
+        const QUESTIONS = [
+            {
+                id: 1,
+                type: 'multiple-choice',
+                question: "Who is described as the 'short Arbiter Twixt Day and Night'?",
+                options: ["Gabriel", "The Sun", "Hesperus (The Evening Star)", "Uriel"],
+                correctAnswer: 2,
+                explanation: "Hesperus (the Evening Star) brings twilight, acting as a brief judge or bridge between day and night.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "What is the 'Office' or duty of Hesperus in this passage?",
+                    options: ["To warn the Cherubim", "To bring Twilight upon the Earth", "To chase away the Sun", "To guard Eden"],
+                    correctAnswer: 1,
+                    explanation: "Line 49 explicitly states his office is to 'bring Twilight upon the Earth'."
+                }
+            },
+            {
+                id: 2,
+                type: 'true-false',
+                question: "Satan returned to Eden immediately after fleeing from Gabriel.",
+                correctAnswer: false,
+                explanation: "He fled by night and returned specifically at 'Midnight' after seven nights of circling the earth.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "According to line 63, Satan rode with darkness for the space of seven nights.",
+                    correctAnswer: true,
+                    explanation: "The text states: 'The space of seven continu'd Nights he rode With darkness'."
+                }
+            },
+            {
+                id: 3,
+                type: 'free-text',
+                question: "Analyze Satan's mindset in lines 54-58 ('improv'd In meditated fraud...'). What motivates him to return despite the danger?",
+                correctAnswer: "Satan is driven by malice and a specific intent to destroy man ('bent On mans destruction'). He is 'fearless' because his desire for revenge outweighs his concern for his own suffering ('maugre what might hap Of heavier on himself'). He has perfected ('improv'd') his plan for deceit.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "What does the phrase 'maugre what might hap / Of heavier on himself' imply about Satan?",
+                    options: ["He is unaware of the consequences", "He accepts worse punishment to achieve his goal", "He believes he will be forgiven", "He is afraid of Gabriel"],
+                    correctAnswer: 1,
+                    explanation: "'Maugre' means 'in spite of'. He proceeds regardless of the heavier punishment that might befall him."
+                }
+            },
+            {
+                id: 4,
+                type: 'multiple-choice',
+                question: "Which angel previously detected Satan's entrance?",
+                options: ["Michael", "Raphael", "Gabriel", "Uriel"],
+                correctAnswer: 3,
+                explanation: "Line 59 mentions 'Uriel Regent of the Sun descri'd / His entrance'.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Who did Uriel warn after spotting Satan?",
+                    options: ["God", "The Cherubim keeping watch", "Adam and Eve", "Hesperus"],
+                    correctAnswer: 1,
+                    explanation: "Lines 60-61: 'and forewarnd the Cherubim / That kept thir watch'."
+                }
+            },
+            {
+                id: 5,
+                type: 'multiple-choice',
+                question: "How many times did Satan circle the Equinoctial Line?",
+                options: ["Once", "Twice", "Thrice", "Four times"],
+                correctAnswer: 2,
+                explanation: "Line 64: 'thrice the Equinoctial Line He circl'd'.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "Satan traveled from Pole to Pole four times.",
+                    correctAnswer: true,
+                    explanation: "Line 65 states he 'four times cross'd the Carr of Night From Pole to Pole'."
+                }
+            },
+            {
+                id: 6,
+                type: 'free-text',
+                question: "Explain the strategic significance of Satan using the 'rising Mist' (Line 75) to enter Paradise.",
+                correctAnswer: "Entering as a mist allows Satan to be stealthy and 'unsuspected'. By syncing his movement with the river that sinks underground and rises as a fountain, he bypasses the Cherubic guards at the gates. It symbolizes his pervasive, corrupting influence.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Through which physical feature did Satan sneak into the Garden?",
+                    options: ["Over the wall", "Through the main gate", "Through the underground river Tigris", "Descending from the Sun"],
+                    correctAnswer: 2,
+                    explanation: "He went 'In with the River sunk' (Tigris) which shot underground."
+                }
+            },
+            {
+                id: 7,
+                type: 'multiple-choice',
+                question: "On which night did Satan return to Eden?",
+                options: ["The first", "The third", "The seventh", "The eighth"],
+                correctAnswer: 3,
+                explanation: "Line 67: 'On the eighth return'd'.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Why did he wait until the eighth night?",
+                    options: ["He was lost", "To avoid detection by Uriel and the guards", "He was tired", "The gate was closed"],
+                    correctAnswer: 1,
+                    explanation: "He spent the previous nights circling in darkness 'cautious of day' to avoid being seen again."
+                }
+            },
+            {
+                id: 8,
+                type: 'true-false',
+                question: "The change in the landscape where the Tigris flows was caused by Time.",
+                correctAnswer: false,
+                explanation: "Line 69 states: 'though Sin, not Time, first wraught the change'.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "The Tigris river shot underground at the foot of Paradise.",
+                    correctAnswer: true,
+                    explanation: "Line 71 confirms the river 'Into a Gulf shot under ground'."
+                }
+            },
+            {
+                id: 9,
+                type: 'multiple-choice',
+                question: "What is 'Pontus' referring to in line 77?",
+                options: ["A mountain", "The Sea (Black Sea)", "A demon", "A star"],
+                correctAnswer: 1,
+                explanation: "Pontus refers to the sea (specifically the Black Sea region), indicating the breadth of his search.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Which river is mentioned as the northern limit of his search?",
+                    options: ["Tigris", "Ob", "Ganges", "Orontes"],
+                    correctAnswer: 1,
+                    explanation: "Line 78: 'up beyond the River Ob'."
+                }
+            },
+            {
+                id: 10,
+                type: 'free-text',
+                question: "Describe the scope of Satan's search for a vessel ('Where to lie hid'). What does this geography tell us about his determination?",
+                correctAnswer: "Satan searches the entire globe, from Pontus (Black Sea) and the River Ob in the north to the Antarctic in the south, and from Orontes (West) to the Ganges (East). This global traversing highlights his desperate, obsessive determination to find the perfect tool for Man's destruction.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Which geographical locations mark the West and East boundaries of his search?",
+                    options: ["Eden to Hell", "Orontes to Ganges/Indus", "Pontus to Ob", "Darien to Antarctic"],
+                    correctAnswer: 1,
+                    explanation: "Lines 80-82 mention 'West from Orontes' to 'where flowes Ganges and Indus'."
+                }
+            },
+            {
+                id: 11,
+                type: 'multiple-choice',
+                question: "What does 'colure' (Line 66) refer to?",
+                options: ["A type of snake", "An astronomical circle intersecting the poles", "A weapon", "A type of mist"],
+                correctAnswer: 1,
+                explanation: "Colures are two principal meridians on the celestial sphere. Satan is traversing the globe astronomically.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "Satan traveled across the 'Carr of Night'.",
+                    correctAnswer: true,
+                    explanation: "Line 65 says he 'cross'd the Carr of Night'."
+                }
+            },
+            {
+                id: 12,
+                type: 'true-false',
+                question: "Satan chose the Serpent immediately without considering other animals.",
+                correctAnswer: false,
+                explanation: "Lines 83-84 say he 'Consider'd every Creature' with 'inspection deep' before choosing.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Why did Satan choose the Serpent?",
+                    options: ["It was the largest", "It was the subtlest (most cunning)", "It was asleep", "It was the only one there"],
+                    correctAnswer: 1,
+                    explanation: "Line 86 identifies the Serpent as the 'suttlest Beast of all the Field'."
+                }
+            },
+            {
+                id: 13,
+                type: 'multiple-choice',
+                question: "What is the meaning of 'maugre' in line 56?",
+                options: ["Because of", "Despite / In spite of", "Including", "Fearing"],
+                correctAnswer: 1,
+                explanation: "Maugre is archaic for 'despite' or 'notwithstanding'.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "What does Satan fear in his return?",
+                    options: ["Nothing (he is fearless)", "Gabriel's sword", "The sunlight", "Adam's strength"],
+                    correctAnswer: 0,
+                    explanation: "Line 58 states he 'fearless return'd'."
+                }
+            },
+            {
+                id: 14,
+                type: 'multiple-choice',
+                question: "Where is the 'Ocean barr'd at Darien' (Lines 80-81)?",
+                options: ["The Isthmus of Panama", "The Straits of Gibraltar", "The English Channel", "The Suez Canal"],
+                correctAnswer: 0,
+                explanation: "Darien refers to the Isthmus of Panama, barring the Atlantic from the Pacific.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "Satan roamed the 'Orb' (Earth) with a 'wide search'.",
+                    correctAnswer: false,
+                    explanation: "Line 83 describes it as a 'narrow search' (meaning strict, close, careful scrutiny)."
+                }
+            },
+            {
+                id: 15,
+                type: 'free-text',
+                question: "How does the narrator contrast 'Sin' and 'Time' in line 70?",
+                correctAnswer: "The narrator asserts that Sin, not Time, was the agent of change that altered the geography of Paradise. This implies that the corruption of the physical world is a moral consequence of the Fall, not just natural entropy or aging.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "What specific change is mentioned in line 70?",
+                    options: ["The drying of the river", "The disappearance of a place", "The growth of the Tree of Life", "The coming of Night"],
+                    correctAnswer: 1,
+                    explanation: "Line 69: 'There was a place, Now not...'"
+                }
+            },
+            {
+                id: 16,
+                type: 'true-false',
+                question: "The Fountain rose up by the Tree of Knowledge.",
+                correctAnswer: false,
+                explanation: "Line 73 states it rose 'by the Tree of Life'.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "The Fountain originated from which river?",
+                    options: ["Euphrates", "Nile", "Tigris", "Jordan"],
+                    correctAnswer: 2,
+                    explanation: "Line 71 identifies the river as the Tigris."
+                }
+            },
+            {
+                id: 17,
+                type: 'multiple-choice',
+                question: "What does Satan seek 'Most opportune' to serve his Wiles?",
+                options: ["A weapon", "A creature", "A shadow", "A fruit"],
+                correctAnswer: 1,
+                explanation: "Line 84: 'Consider'd every Creature, which of all / Most opportune might serve his Wiles'.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "Satan's search was shallow and quick.",
+                    correctAnswer: false,
+                    explanation: "Line 83 describes it as an 'inspection deep'."
+                }
+            },
+            {
+                id: 18,
+                type: 'multiple-choice',
+                question: "Who is Gabriel (mentioned in line 53)?",
+                options: ["The Fallen Angel", "The Guardian of Eden", "The Morning Star", "The Serpent"],
+                correctAnswer: 1,
+                explanation: "Gabriel is the Archangel guarding Eden, from whom Satan previously fled.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "How did Satan previously react to Gabriel's threats?",
+                    options: ["He fought back", "He fled", "He laughed", "He surrendered"],
+                    correctAnswer: 1,
+                    explanation: "Line 52: 'Satan who late fled before the threats Of Gabriel'."
+                }
+            },
+            {
+                id: 19,
+                type: 'true-false',
+                question: "Satan entered Eden openly through the gate on his return.",
+                correctAnswer: false,
+                explanation: "Line 68 says he found way 'by stealth'.",
+                supplementary: {
+                    type: 'true-false',
+                    question: "The entrance Satan found was 'unsuspected'.",
+                    correctAnswer: true,
+                    explanation: "Line 69: 'Found unsuspected way'."
+                }
+            },
+            {
+                id: 20,
+                type: 'multiple-choice',
+                question: "What emotion is Satan 'full of' in line 62?",
+                options: ["Joy", "Anguish", "Hope", "Fear"],
+                correctAnswer: 1,
+                explanation: "Line 62: 'thence full of anguish driv'n'.",
+                supplementary: {
+                    type: 'multiple-choice',
+                    question: "Despite his anguish, what was Satan's intent (Line 55)?",
+                    options: ["Man's salvation", "Man's destruction", "To sleep", "To apologize"],
+                    correctAnswer: 1,
+                    explanation: "He was 'bent On mans destruction'."
+                }
+            }
+        ];
+
+        // ==========================================
+        // REACT COMPONENTS
+        // ==========================================
+        const { useState, useEffect } = React;
+
+        // --- Helper: Anti-Paste ---
+        const AntiPasteTextArea = ({ value, onChange, placeholder, disabled }) => {
+            const handlePaste = (e) => {
+                e.preventDefault();
+                alert("Please type your answer. Copy-pasting is disabled to encourage original thought.");
+            };
+            
+            const handleKeyDown = (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
+                    e.preventDefault();
+                }
+            };
+            
+            return (
+                <textarea
+                    className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 min-h-[120px] bg-white text-gray-800"
+                    value={value}
+                    onChange={onChange}
+                    placeholder={placeholder}
+                    disabled={disabled}
+                    onPaste={handlePaste}
+                    onKeyDown={handleKeyDown}
+                    onDrop={(e) => e.preventDefault()}
+                />
+            );
+        };
+
+        // --- Component: MCQ ---
+        function MultipleChoiceQuestion({ task, answer, setAnswer, submitted }) {
+            const [shuffledOptions, setShuffledOptions] = useState([]);
+            const [lastTaskId, setLastTaskId] = useState(null);
+
+            useEffect(() => {
+                if (task.id !== lastTaskId) {
+                    const indexed = task.options.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+                    setShuffledOptions(indexed.sort(() => Math.random() - 0.5));
+                    setLastTaskId(task.id);
+                }
+            }, [task.id, task.options, lastTaskId]);
+
+            if (!shuffledOptions.length) return null;
+
+            return (
+                <div className="space-y-3">
+                    {shuffledOptions.map((opt, i) => (
+                        <div 
+                            key={i}
+                            onClick={() => !submitted && setAnswer({ selected: opt.originalIndex })}
+                            className={`p-4 rounded-lg border transition-all cursor-pointer flex items-center
+                                ${answer?.selected === opt.originalIndex 
+                                    ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500' 
+                                    : 'bg-white border-gray-200 hover:bg-gray-50'}
+                                ${submitted ? 'cursor-default' : ''}
+                            `}
+                        >
+                            <div className={`w-5 h-5 rounded-full border mr-3 flex items-center justify-center
+                                ${answer?.selected === opt.originalIndex ? 'border-blue-500 bg-blue-500' : 'border-gray-400'}
+                            `}>
+                                {answer?.selected === opt.originalIndex && <div className="w-2 h-2 bg-white rounded-full"></div>}
+                            </div>
+                            <span className="text-gray-700">{opt.text}</span>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        // --- Component: True/False ---
+        function TrueFalseQuestion({ task, answer, setAnswer, submitted }) {
+            const options = [
+                { text: "True", value: true },
+                { text: "False", value: false }
+            ];
+
+            return (
+                <div className="flex space-x-4">
+                    {options.map((opt) => (
+                        <button
+                            key={opt.text}
+                            onClick={() => !submitted && setAnswer({ selected: opt.value })}
+                            disabled={submitted}
+                            className={`flex-1 p-4 rounded-lg border font-medium transition-all
+                                ${answer?.selected === opt.value
+                                    ? 'bg-blue-50 border-blue-500 text-blue-700 ring-1 ring-blue-500'
+                                    : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}
+                            `}
+                        >
+                            {opt.text}
+                        </button>
+                    ))}
+                </div>
+            );
+        }
+
+        // --- Component: Supplementary Question ---
+        function SupplementaryQuestion({ task, suppTask, answer, setAnswer, submitted, onSubmit, attempts, suppCorrect, isComplete, savedAnswer, canProceed }) {
+            const canSubmit = () => {
+                if (!answer) return false;
+                if (suppTask.type === 'multiple-choice' || suppTask.type === 'true-false') {
+                    return answer.selected !== undefined;
+                }
+                return true; // shouldn't happen for supps in this quiz, but good for safety
+            };
+
+            const displayAnswer = savedAnswer || answer;
+            const showFeedback = submitted || isComplete;
+
+            return (
+                <div className="mt-6 bg-orange-50 border border-orange-200 rounded-xl p-6 fade-in shadow-sm">
+                    <h3 className="text-orange-800 font-bold text-sm uppercase tracking-wide mb-3">
+                        {isComplete ? 'Follow-up Question (Completed)' : 'Follow-up Question'}
+                    </h3>
+                    
+                    <p className="text-gray-800 font-medium mb-4 serif text-lg">{suppTask.question}</p>
+                    
+                    {!isComplete && suppTask.type === 'multiple-choice' && (
+                        <MultipleChoiceQuestion task={suppTask} answer={answer} setAnswer={setAnswer} submitted={submitted} />
+                    )}
+                    
+                    {!isComplete && suppTask.type === 'true-false' && (
+                        <TrueFalseQuestion task={suppTask} answer={answer} setAnswer={setAnswer} submitted={submitted} />
+                    )}
+
+                    {/* Saved Answer Display */}
+                    {isComplete && displayAnswer && (
+                        <div className="bg-white/60 p-3 rounded-lg border border-orange-100 mb-4">
+                            <span className="text-xs text-gray-500 font-bold uppercase">Your Answer:</span>
+                            <div className="text-gray-800 font-medium mt-1">
+                                {suppTask.type === 'multiple-choice' 
+                                    ? suppTask.options[displayAnswer?.selected]
+                                    : (displayAnswer?.selected === true ? 'True' : 'False')}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Feedback */}
+                    {showFeedback && (
+                        <div className={`mt-4 p-4 rounded-lg border ${suppCorrect ? 'bg-green-100 border-green-200' : 'bg-red-50 border-red-100'}`}>
+                            <div className="flex items-center gap-2 font-bold mb-2">
+                                {suppCorrect 
+                                    ? <span className="text-green-700">✅ Correct!</span> 
+                                    : <span className="text-red-700">❌ Not quite right</span>
+                                }
+                            </div>
+                            <p className="text-gray-700 text-sm leading-relaxed">{suppTask.explanation}</p>
+                            
+                            {!suppCorrect && isComplete && (
+                                <div className="mt-3 pt-3 border-t border-gray-200">
+                                    <span className="text-xs text-gray-500 font-bold uppercase">Correct Answer:</span>
+                                    <div className="text-gray-800 mt-1">
+                                        {suppTask.type === 'multiple-choice' 
+                                            ? suppTask.options[suppTask.correctAnswer]
+                                            : (suppTask.correctAnswer === true ? 'True' : 'False')}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Submit Button */}
+                    {!submitted && !isComplete && (
+                        <button 
+                            onClick={onSubmit} 
+                            disabled={!canSubmit()}
+                            className="mt-4 w-full py-2 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg disabled:opacity-50 transition-colors shadow-sm"
+                        >
+                            Submit Follow-up
+                        </button>
+                    )}
+
+                    {/* Proceed Message */}
+                    {isComplete && (
+                        <div className="mt-4 text-center">
+                            {canProceed === false ? (
+                                <span className="text-gray-500 text-sm animate-pulse">⏳ Reading feedback...</span>
+                            ) : (
+                                <span className="text-green-600 font-bold text-sm">✓ Section Complete - You may proceed</span>
+                            )}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // --- Component: Teacher Dashboard ---
+        function TeacherDashboard({ onLogout }) {
+            const [submissions, setSubmissions] = useState([]);
+            const [inProgress, setInProgress] = useState([]);
+            const [selectedSubmission, setSelectedSubmission] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [selectedForAnalysis, setSelectedForAnalysis] = useState(new Set());
+            const [aiAnalysis, setAiAnalysis] = useState(null);
+            const [analyzing, setAnalyzing] = useState(false);
+
+            const loadData = async () => {
+                // setLoading(true); // Don't allow full screen loader on refresh
+                try {
+                    const subRes = await fetch(`/.netlify/functions/get-submissions?auth=${CONFIG.TEACHER_PASSWORD}`);
+                    if (subRes.ok) {
+                        const data = await subRes.json();
+                        setSubmissions(data.submissions || []);
+                    }
+                    
+                    const progRes = await fetch(`/.netlify/functions/save-progress?auth=${CONFIG.TEACHER_PASSWORD}`);
+                    if (progRes.ok) {
+                        const data = await progRes.json();
+                        setInProgress(data.inProgress || []);
+                    }
+                } catch (e) {
+                    console.error("Dashboard load error", e);
+                    setError("Could not load latest data from server.");
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            useEffect(() => {
+                loadData();
+                const interval = setInterval(loadData, 15000);
+                return () => clearInterval(interval);
+            }, []);
+
+            const toggleSelection = (id) => {
+                const next = new Set(selectedForAnalysis);
+                if (next.has(id)) next.delete(id);
+                else next.add(id);
+                setSelectedForAnalysis(next);
+            };
+
+            const runAIAnalysis = async () => {
+                if (selectedForAnalysis.size === 0) return;
+                setAnalyzing(true);
+                setAiAnalysis(null);
+                
+                const selectedData = submissions.filter(s => selectedForAnalysis.has(s.id));
+                
+                try {
+                    const res = await fetch('/.netlify/functions/analyze-student-responses', {
+                        method: 'POST',
+                        body: JSON.stringify({ submissions: selectedData })
+                    });
+                    const data = await res.json();
+                    if (res.ok) setAiAnalysis(data);
+                    else alert(data.error || "Analysis failed");
+                } catch (e) {
+                    console.error(e);
+                    alert("Analysis error");
+                } finally {
+                    setAnalyzing(false);
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gray-100 p-6">
+                    <div className="max-w-7xl mx-auto space-y-6">
+                        <div className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <h1 className="text-2xl font-bold text-gray-800">Teacher Dashboard</h1>
+                            <button onClick={onLogout} className="text-gray-600 hover:text-red-600 font-medium">Logout</button>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            {/* Left Col: Lists */}
+                            <div className="lg:col-span-2 space-y-6">
+                                {/* Completed Submissions */}
+                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                                    <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                                        <h2 className="font-bold text-gray-700">Completed Submissions ({submissions.length})</h2>
+                                        <button 
+                                            onClick={runAIAnalysis}
+                                            disabled={selectedForAnalysis.size === 0 || analyzing}
+                                            className={`px-3 py-1.5 rounded text-sm font-medium transition-colors
+                                                ${selectedForAnalysis.size > 0 && !analyzing 
+                                                    ? 'bg-purple-600 text-white hover:bg-purple-700 shadow-sm' 
+                                                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
+                                        >
+                                            {analyzing ? 'Generating...' : `AI Overview (${selectedForAnalysis.size})`}
+                                        </button>
+                                    </div>
+                                    <div className="divide-y divide-gray-100 max-h-[400px] overflow-y-auto">
+                                        {submissions.map(sub => (
+                                            <div key={sub.id} className="p-4 hover:bg-blue-50 transition-colors flex items-center justify-between">
+                                                <div className="flex items-center gap-3">
+                                                    <input 
+                                                        type="checkbox" 
+                                                        checked={selectedForAnalysis.has(sub.id)}
+                                                        onChange={() => toggleSelection(sub.id)}
+                                                        className="w-4 h-4 text-purple-600 rounded border-gray-300 focus:ring-purple-500"
+                                                    />
+                                                    <div>
+                                                        <div className="font-medium text-gray-900">{sub.studentName}</div>
+                                                        <div className="text-xs text-gray-500">{new Date(sub.serverTimestamp).toLocaleString()}</div>
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-center gap-4">
+                                                    <div className={`px-2 py-1 rounded text-xs font-bold ${sub.score >= CONFIG.PASS_THRESHOLD ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                                        {sub.score}%
+                                                    </div>
+                                                    <button onClick={() => setSelectedSubmission(sub)} className="text-blue-600 hover:text-blue-800 text-sm font-medium">Details</button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        {submissions.length === 0 && <div className="p-8 text-center text-gray-400">No submissions yet.</div>}
+                                    </div>
+                                </div>
+
+                                {/* In Progress */}
+                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                                    <div className="p-4 border-b border-gray-100 bg-gray-50">
+                                        <h2 className="font-bold text-gray-700">In Progress Students ({inProgress.length})</h2>
+                                    </div>
+                                    <div className="divide-y divide-gray-100 max-h-[250px] overflow-y-auto">
+                                        {inProgress.map((p, i) => (
+                                            <div key={i} className="p-4 flex justify-between items-center">
+                                                <span className="font-medium text-gray-800">{p.studentName}</span>
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                                        <div className="h-full bg-blue-500" style={{width: `${p.percentComplete}%`}}></div>
+                                                    </div>
+                                                    <span className="text-xs text-gray-500">{Math.round(p.percentComplete)}%</span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right Col: Details & Analysis */}
+                            <div className="space-y-6">
+                                {/* AI Overview Panel */}
+                                {aiAnalysis && (
+                                    <div className="bg-purple-50 rounded-lg shadow-sm border border-purple-100 p-5 fade-in">
+                                        <div className="flex justify-between items-start mb-3">
+                                            <h3 className="font-bold text-purple-900">Class AI Overview</h3>
+                                            <button onClick={() => setAiAnalysis(null)} className="text-purple-400 hover:text-purple-700">×</button>
+                                        </div>
+                                        <div className="text-sm text-purple-900 mb-4">{aiAnalysis.summary}</div>
+                                        
+                                        <h4 className="text-xs font-bold uppercase text-purple-800 mb-1">Common Strengths</h4>
+                                        <ul className="list-disc list-inside text-xs text-purple-900 mb-3 space-y-1">
+                                            {aiAnalysis.commonStrengths.map((s,i) => <li key={i}>{s}</li>)}
+                                        </ul>
+
+                                        <h4 className="text-xs font-bold uppercase text-purple-800 mb-1">Misconceptions</h4>
+                                        <ul className="list-disc list-inside text-xs text-purple-900 mb-3 space-y-1">
+                                            {aiAnalysis.commonMisconceptions.map((s,i) => <li key={i}>{s}</li>)}
+                                        </ul>
+                                        
+                                        <h4 className="text-xs font-bold uppercase text-purple-800 mb-1">Teaching Next Steps</h4>
+                                        <ul className="list-disc list-inside text-xs text-purple-900 space-y-1">
+                                            {aiAnalysis.teachingSuggestions.map((s,i) => <li key={i}>{s}</li>)}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {/* Individual Details Panel */}
+                                {selectedSubmission ? (
+                                    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-5 sticky top-6">
+                                        <div className="flex justify-between items-start mb-4 border-b pb-2">
+                                            <div>
+                                                <h2 className="font-bold text-xl text-gray-800">{selectedSubmission.studentName}</h2>
+                                                <div className="text-sm text-gray-500">Points: {selectedSubmission.earnedPoints}/{selectedSubmission.totalPoints}</div>
+                                            </div>
+                                            <button onClick={() => setSelectedSubmission(null)} className="text-gray-400 hover:text-gray-600 text-xl">×</button>
+                                        </div>
+
+                                        <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                                            {selectedSubmission.answers.filter(a => a.type === 'free-text').map((ans, idx) => (
+                                                <div key={idx} className="bg-gray-50 p-3 rounded border border-gray-200">
+                                                    <div className="text-xs text-gray-500 uppercase font-bold mb-1">Question {ans.questionId} (AI Graded)</div>
+                                                    <div className="mb-2 text-sm text-gray-800 italic">"{ans.studentAnswer}"</div>
+                                                    
+                                                    {ans.aiGrading && (
+                                                        <div className="text-xs space-y-2 border-t pt-2 mt-2">
+                                                            <div className="flex justify-between font-bold">
+                                                                <span>Score: {ans.aiGrading.score}/100</span>
+                                                                <span className={ans.aiGrading.isCorrect ? "text-green-600" : "text-red-600"}>
+                                                                    {ans.aiGrading.isCorrect ? "PASS" : "FAIL"}
+                                                                </span>
+                                                            </div>
+                                                            <div className="text-gray-600">{ans.aiGrading.feedback}</div>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            ))}
+                                            <div className="text-xs text-gray-400 mt-4 text-center">
+                                                Student Comment: {selectedSubmission.studentComments || "None"}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="bg-white rounded-lg border border-dashed border-gray-300 p-8 text-center text-gray-400 text-sm">
+                                        Select a student to view detailed AI grading.
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- Main App Component ---
+        function App() {
+            // State
+            const [view, setView] = useState('intro'); // intro, quiz, submit, dashboard
+            const [studentName, setStudentName] = useState('');
+            const [currentQIndex, setCurrentQIndex] = useState(0);
+            const [answers, setAnswers] = useState({}); // { 1: { ... }, 2: { ... } }
+            const [questionStates, setQuestionStates] = useState({}); // { 1: { mainSubmitted: bool, ... } }
+            const [suppAnswers, setSuppAnswers] = useState({});
+            const [aiGradingState, setAiGradingState] = useState({}); // { qId: { loading, result, error } }
+            const [submitting, setSubmitting] = useState(false);
+            const [submitResult, setSubmitResult] = useState(null);
+            
+            // Initialization
+            useEffect(() => {
+                const stored = localStorage.getItem(CONFIG.LOCAL_STORAGE_KEY + '_progress');
+                if (stored) {
+                    // Logic to restore session could go here
+                }
+            }, []);
+
+            // Handlers
+            const handleStart = (name, isTeacher = false) => {
+                if (isTeacher) {
+                    const pwd = prompt("Enter Teacher Password:");
+                    if (pwd === CONFIG.TEACHER_PASSWORD) setView('dashboard');
+                    else alert("Incorrect password");
+                    return;
+                }
+                if (!name.trim()) return;
+                setStudentName(name);
+                setView('quiz');
+                saveProgressToServer(name, 0);
+            };
+
+            const saveProgressToServer = async (name, percent, completed = false) => {
+                try {
+                    await fetch('/.netlify/functions/save-progress', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            studentName: name,
+                            percentComplete: percent,
+                            completed
+                        })
+                    });
+                } catch (e) { console.error("Save progress failed", e); }
+            };
+
+            const handleMainSubmit = async () => {
+                const task = QUESTIONS[currentQIndex];
+                const answer = answers[task.id];
+                
+                if (!answer) return;
+
+                let isCorrect = false;
+                let aiResult = null;
+
+                if (task.type === 'free-text') {
+                    // AI Grading
+                    setAiGradingState(prev => ({ ...prev, [task.id]: { loading: true } }));
+                    try {
+                        const res = await fetch('/.netlify/functions/grade-text-answer', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                studentAnswer: answer.text,
+                                correctAnswer: task.correctAnswer,
+                                question: task.question
+                            })
+                        });
+                        aiResult = await res.json();
+                        isCorrect = aiResult.isCorrect;
+                        setAiGradingState(prev => ({ ...prev, [task.id]: { loading: false, result: aiResult } }));
+                    } catch (e) {
+                        setAiGradingState(prev => ({ ...prev, [task.id]: { loading: false, error: "AI Error" } }));
+                        // Fallback: mark correct if length > 20 chars so they aren't stuck
+                        isCorrect = answer.text.length > 20; 
+                    }
+                } else {
+                    // Local Grading
+                    isCorrect = answer.selected === task.correctAnswer;
+                }
+
+                const newState = {
+                    mainSubmitted: true,
+                    mainCorrect: isCorrect,
+                    needsSupplementary: !isCorrect,
+                    suppAttempts: 0,
+                    canProceed: isCorrect // If correct, can proceed immediately
+                };
+
+                setQuestionStates(prev => ({ ...prev, [task.id]: newState }));
+                
+                // Save Progress
+                const percent = Math.round(((currentQIndex + 1) / QUESTIONS.length) * 100);
+                saveProgressToServer(studentName, percent);
+            };
+
+            const handleSuppSubmit = () => {
+                const task = QUESTIONS[currentQIndex];
+                const suppTask = task.supplementary;
+                const suppAns = suppAnswers[task.id];
+                const qState = questionStates[task.id];
+
+                // Check correctness locally (Supplementary is always MCQ/TF in this design for speed)
+                const isCorrect = suppAns.selected === suppTask.correctAnswer;
+                const newAttempts = (qState.suppAttempts || 0) + 1;
+                const isExhausted = newAttempts >= CONFIG.MAX_SUPPLEMENTARY_ATTEMPTS;
+                const isDone = isCorrect || isExhausted;
+
+                const newState = {
+                    ...qState,
+                    suppAttempts: newAttempts,
+                    suppSubmitted: true,
+                    suppCorrect: isCorrect,
+                    supplementaryComplete: isDone,
+                    showCompletedFeedback: isDone,
+                    suppAnswerSaved: suppAns, // Freeze answer
+                    canProceedAfterSupp: false // Block temporarily
+                };
+
+                setQuestionStates(prev => ({ ...prev, [task.id]: newState }));
+
+                if (isDone) {
+                    // 3 Second Delay
+                    setTimeout(() => {
+                        setQuestionStates(prev => ({
+                            ...prev,
+                            [task.id]: { ...prev[task.id], canProceedAfterSupp: true }
+                        }));
+                    }, 3000);
+                } else {
+                    // Retry Logic (Reset submission state after delay)
+                     setTimeout(() => {
+                        setQuestionStates(prev => ({
+                            ...prev,
+                            [task.id]: { ...prev[task.id], suppSubmitted: false }
+                        }));
+                        setSuppAnswers(prev => ({ ...prev, [task.id]: null })); // Clear selection
+                    }, 2000);
+                }
+            };
+
+            const nextQuestion = () => {
+                if (currentQIndex < QUESTIONS.length - 1) {
+                    setCurrentQIndex(prev => prev + 1);
+                    window.scrollTo(0,0);
+                } else {
+                    setView('submit');
+                }
+            };
+
+            const calculateScore = () => {
+                let earned = 0;
+                let total = 0;
+                
+                QUESTIONS.forEach(q => {
+                    const state = questionStates[q.id];
+                    const weight = q.type === 'free-text' ? 5 : 1;
+                    total += weight;
+                    
+                    if (state?.mainCorrect) {
+                        earned += weight;
+                    } else if (state?.supplementaryComplete && state?.suppCorrect) {
+                        earned += (weight * 0.5); // Half points for getting supp correct
+                    }
+                });
+                
+                return { earned, total, percent: Math.round((earned/total)*100) };
+            };
+
+            const handleFinalSubmit = async (comments, confirmed) => {
+                setSubmitting(true);
+                const scoreData = calculateScore();
+                
+                // Compile full answer data
+                const finalAnswers = QUESTIONS.map(q => {
+                    const state = questionStates[q.id];
+                    const ans = answers[q.id];
+                    const ai = aiGradingState[q.id]?.result;
+                    
+                    return {
+                        questionId: q.id,
+                        type: q.type,
+                        studentAnswer: q.type === 'free-text' ? ans?.text : (ans?.selected !== undefined ? q.options?.[ans.selected] || ans.selected : null),
+                        isCorrect: state?.mainCorrect,
+                        aiGrading: ai
+                    };
+                });
+
+                const payload = {
+                    studentName,
+                    answers: finalAnswers,
+                    score: scoreData.percent,
+                    earnedPoints: scoreData.earned,
+                    totalPoints: scoreData.total,
+                    studentComments: comments,
+                    confirmedOwnWork: confirmed
+                };
+
+                try {
+                    const res = await fetch('/.netlify/functions/submit-homework', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        setSubmitResult({ ...payload, submissionId: data.submissionId });
+                        // Clean up
+                        saveProgressToServer(studentName, 100, true);
+                    } else {
+                        alert(data.error || "Submission failed");
+                    }
+                } catch (e) {
+                    console.error(e);
+                    alert("Network error");
+                } finally {
+                    setSubmitting(false);
+                }
+            };
+
+            // --- Render Logic ---
+
+            if (view === 'dashboard') return <TeacherDashboard onLogout={() => setView('intro')} />;
+
+            if (view === 'intro') return (
+                <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-900 to-blue-900">
+                    <div className="bg-white max-w-md w-full rounded-2xl shadow-2xl overflow-hidden fade-in">
+                        <div className="bg-blue-600 p-8 text-center">
+                            <h1 className="text-3xl font-bold text-white mb-2 serif">Paradise Lost</h1>
+                            <p className="text-blue-100">Book IX • Homework Assessment</p>
+                        </div>
+                        <div className="p-8 space-y-6">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Student Name</label>
+                                <input 
+                                    type="text" 
+                                    value={studentName}
+                                    onChange={e => setStudentName(e.target.value)}
+                                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition"
+                                    placeholder="Enter your full name"
+                                />
+                            </div>
+                            <button 
+                                onClick={() => handleStart(studentName)}
+                                disabled={!studentName.trim()}
+                                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                            >
+                                Start Assignment
+                            </button>
+                            <div className="pt-4 border-t text-center">
+                                <button onClick={() => handleStart('', true)} className="text-sm text-gray-400 hover:text-gray-600">
+                                    Teacher Login
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            if (view === 'submit') {
+                const score = calculateScore();
+                if (submitResult) {
+                    return (
+                        <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+                            <div className="max-w-md w-full bg-white rounded-xl shadow-lg p-8 text-center fade-in">
+                                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span className="text-2xl">✓</span>
+                                </div>
+                                <h2 className="text-2xl font-bold text-gray-800 mb-2">Homework Submitted!</h2>
+                                <p className="text-gray-600 mb-6">Your teacher has received your work.</p>
+                                <div className="bg-gray-50 p-4 rounded-lg mb-6">
+                                    <div className="text-sm text-gray-500 uppercase font-bold">Final Score</div>
+                                    <div className="text-3xl font-bold text-blue-600">{score.percent}%</div>
+                                </div>
+                                <button onClick={() => window.location.reload()} className="text-blue-600 hover:underline">Return to Home</button>
+                            </div>
+                        </div>
+                    );
+                }
+                
+                // Allow resubmission logic if score < 50
+                if (score.percent < 50) {
+                     return (
+                        <div className="min-h-screen flex items-center justify-center bg-red-50 p-4">
+                            <div className="max-w-md w-full bg-white rounded-xl shadow-lg p-8 text-center fade-in border-t-4 border-red-500">
+                                <h2 className="text-2xl font-bold text-red-600 mb-2">Revision Required</h2>
+                                <p className="text-gray-600 mb-6">Your current score is {score.percent}%. You need at least 50% to submit.</p>
+                                <button onClick={() => {
+                                    setQuestionStates({}); 
+                                    setAnswers({}); 
+                                    setSuppAnswers({}); 
+                                    setCurrentQIndex(0); 
+                                    setView('quiz');
+                                }} className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                                    Retry Assignment
+                                </button>
+                            </div>
+                        </div>
+                    );
+                }
+
+                return (
+                    <div className="min-h-screen bg-gray-50 p-4 flex items-center justify-center">
+                        <div className="max-w-lg w-full bg-white rounded-xl shadow-xl overflow-hidden fade-in">
+                            <div className="bg-gray-800 p-6 text-white text-center">
+                                <h2 className="text-xl font-bold">Confirm Submission</h2>
+                            </div>
+                            <div className="p-8">
+                                <div className="flex justify-center mb-6">
+                                    <div className="text-center">
+                                        <div className="text-5xl font-bold text-blue-600 mb-1">{score.percent}%</div>
+                                        <div className="text-gray-500 font-medium">{score.earned} / {score.total} Points</div>
+                                    </div>
+                                </div>
+                                
+                                <SubmissionForm 
+                                    onSubmit={handleFinalSubmit} 
+                                    onBack={() => setView('quiz')} 
+                                    submitting={submitting}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // --- Main Quiz View ---
+            const task = QUESTIONS[currentQIndex];
+            const qState = questionStates[task.id] || {};
+            const aiState = aiGradingState[task.id] || {};
+            const progress = ((currentQIndex) / QUESTIONS.length) * 100;
+
+            const canShowSupplementary = qState.needsSupplementary && qState.mainSubmitted;
+            const canProceed = qState.canProceed || (qState.canProceedAfterSupp);
+
+            return (
+                <div className="min-h-screen bg-gray-100 flex flex-col md:flex-row">
+                    {/* Left Panel: Passage (Sticky on desktop) */}
+                    <div className="md:w-1/3 bg-white border-r border-gray-200 md:h-screen md:sticky md:top-0 overflow-hidden flex flex-col shadow-sm z-10">
+                        <div className="p-5 bg-gray-50 border-b border-gray-200">
+                            <h2 className="font-bold text-gray-700 uppercase tracking-wide text-sm">Reference Text</h2>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 passage-scroll">
+                            <div className="prose prose-sm max-w-none font-serif leading-relaxed text-gray-800 whitespace-pre-wrap">
+                                {PASSAGE_TEXT}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Panel: Questions */}
+                    <div className="md:w-2/3 flex flex-col min-h-screen">
+                        {/* Header / Progress */}
+                        <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-20 shadow-sm">
+                            <div className="max-w-3xl mx-auto w-full">
+                                <div className="flex justify-between text-xs text-gray-500 font-bold uppercase mb-2">
+                                    <span>Question {currentQIndex + 1} of {QUESTIONS.length}</span>
+                                    <span>{Math.round(progress)}% Complete</span>
+                                </div>
+                                <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                                    <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${progress}%` }}></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Question Area */}
+                        <div className="flex-1 p-4 md:p-8 overflow-y-auto">
+                            <div className="max-w-3xl mx-auto space-y-8 pb-20 fade-in" key={task.id}>
+                                {/* Main Question Card */}
+                                <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8">
+                                    <span className="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                                        {task.type === 'free-text' ? 'Analysis' : 'Comprehension'}
+                                    </span>
+                                    
+                                    <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 serif leading-snug">
+                                        {task.question}
+                                    </h2>
+
+                                    {/* Input Components */}
+                                    <div className="mb-6">
+                                        {task.type === 'multiple-choice' && (
+                                            <MultipleChoiceQuestion 
+                                                task={task} 
+                                                answer={answers[task.id]} 
+                                                setAnswer={(a) => setAnswers(prev => ({ ...prev, [task.id]: a }))} 
+                                                submitted={qState.mainSubmitted} 
+                                            />
+                                        )}
+                                        {task.type === 'true-false' && (
+                                            <TrueFalseQuestion 
+                                                task={task} 
+                                                answer={answers[task.id]} 
+                                                setAnswer={(a) => setAnswers(prev => ({ ...prev, [task.id]: a }))} 
+                                                submitted={qState.mainSubmitted} 
+                                            />
+                                        )}
+                                        {task.type === 'free-text' && (
+                                            <AntiPasteTextArea 
+                                                value={answers[task.id]?.text || ''}
+                                                onChange={(e) => setAnswers(prev => ({ ...prev, [task.id]: { text: e.target.value } }))}
+                                                placeholder="Write your analysis here..."
+                                                disabled={qState.mainSubmitted}
+                                            />
+                                        )}
+                                    </div>
+
+                                    {/* Feedback Area (Main) */}
+                                    {qState.mainSubmitted && (
+                                        <div className={`p-4 rounded-lg mb-4 ${qState.mainCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+                                            {task.type === 'free-text' ? (
+                                                <div>
+                                                    <div className="font-bold mb-2">
+                                                        {aiState.result?.isCorrect ? <span className="text-green-700">Excellent Analysis</span> : <span className="text-red-700">Needs Development</span>}
+                                                    </div>
+                                                    <p className="text-gray-700 text-sm">{aiState.result?.feedback || "Loading feedback..."}</p>
+                                                </div>
+                                            ) : (
+                                                <div>
+                                                    <div className="font-bold mb-1">
+                                                        {qState.mainCorrect ? <span className="text-green-700">Correct!</span> : <span className="text-red-700">Incorrect</span>}
+                                                    </div>
+                                                    {qState.mainCorrect && <p className="text-gray-700 text-sm">{task.explanation}</p>}
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {/* Submit Main Button */}
+                                    {!qState.mainSubmitted && (
+                                        <button 
+                                            onClick={handleMainSubmit}
+                                            disabled={!answers[task.id] || aiState.loading}
+                                            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all shadow-md disabled:opacity-50 flex items-center gap-2"
+                                        >
+                                            {aiState.loading ? 'Grading...' : 'Submit Answer'}
+                                        </button>
+                                    )}
+                                </div>
+
+                                {/* Supplementary Question */}
+                                {(canShowSupplementary || qState.showCompletedFeedback) && (
+                                    <SupplementaryQuestion
+                                        task={task}
+                                        suppTask={task.supplementary}
+                                        answer={suppAnswers[task.id]}
+                                        setAnswer={(a) => setSuppAnswers(prev => ({ ...prev, [task.id]: a }))}
+                                        submitted={qState.suppSubmitted}
+                                        onSubmit={handleSuppSubmit}
+                                        attempts={qState.suppAttempts}
+                                        suppCorrect={qState.suppCorrect}
+                                        isComplete={qState.supplementaryComplete}
+                                        savedAnswer={qState.suppAnswerSaved}
+                                        canProceed={qState.canProceedAfterSupp}
+                                    />
+                                )}
+
+                                {/* Next Button */}
+                                {canProceed && (
+                                    <div className="flex justify-end pt-4 fade-in">
+                                        <button 
+                                            onClick={nextQuestion}
+                                            className="px-8 py-4 bg-gray-900 hover:bg-black text-white text-lg font-bold rounded-xl shadow-lg transition-transform transform hover:-translate-y-1 flex items-center gap-3"
+                                        >
+                                            {currentQIndex === QUESTIONS.length - 1 ? 'Finish Quiz' : 'Next Question'} 
+                                            <span>→</span>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function SubmissionForm({ onSubmit, onBack, submitting }) {
+            const [comments, setComments] = useState('');
+            const [confirmed, setConfirmed] = useState(false);
+
+            return (
+                <div className="space-y-6">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Comments for Teacher (Optional)</label>
+                        <textarea
+                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                            rows="3"
+                            value={comments}
+                            onChange={(e) => setComments(e.target.value)}
+                            placeholder="Was anything particularly difficult?"
+                        ></textarea>
+                    </div>
+                    
+                    <div className="bg-blue-50 p-4 rounded-lg flex items-start gap-3">
+                        <input 
+                            type="checkbox" 
+                            id="confirm"
+                            checked={confirmed} 
+                            onChange={(e) => setConfirmed(e.target.checked)}
+                            className="mt-1 w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
+                        />
+                        <label htmlFor="confirm" className="text-sm text-blue-900 leading-snug">
+                            I confirm that this homework is my own work and I have not copied answers from other sources or used AI to write my responses.
+                        </label>
+                    </div>
+
+                    <div className="flex gap-4 pt-4">
+                        <button 
+                            onClick={onBack}
+                            disabled={submitting}
+                            className="flex-1 py-3 px-4 border border-gray-300 text-gray-700 font-bold rounded-lg hover:bg-gray-50 transition"
+                        >
+                            Back
+                        </button>
+                        <button 
+                            onClick={() => onSubmit(comments, confirmed)}
+                            disabled={!confirmed || submitting}
+                            className="flex-1 py-3 px-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {submitting ? 'Submitting...' : 'Submit Final'}
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
